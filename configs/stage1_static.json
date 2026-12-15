@@ -1,0 +1,31 @@
+{
+  "carrier_freq_hz": 150000000.0,
+  "sea_area_size_m": 500.0,
+  "num_subarrays": 4,
+  "elements_per_subarray": 8,
+  "min_element_spacing_m": 1.5,
+  "aperture_min_m": 8.0,
+  "aperture_max_m": 12.0,
+  "comm_radius_m": 420.0,
+  "master_positions_m": [
+    [-180.0, -170.0, 0.0],
+    [180.0, -180.0, 0.0],
+    [175.0, 180.0, 0.0],
+    [-175.0, 175.0, 0.0]
+  ],
+  "frame_interval_s": 0.5,
+  "num_frames": 31,
+  "uav_initial_pos_m": [-120.0, -90.0, 180.0],
+  "uav_velocity_mps": [16.0, 12.0, 0.0],
+  "num_snapshots": 150,
+  "snr_db": 15.0,
+  "snr_mode": "fixed_snr",
+  "path_loss_ref_range_m": 250.0,
+  "signal_power": 1.0,
+  "consensus_iterations": 20,
+  "music_theta_step_deg": 1.0,
+  "music_phi_step_deg": 1.0,
+  "music_refine": true,
+  "music_top_k_peaks": 3,
+  "seed": 42
+}

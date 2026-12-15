@@ -1,0 +1,503 @@
+{
+  "uav_eval_pos": [
+    56.0,
+    42.0,
+    180.0
+  ],
+  "default_elected_indices": {
+    "current_edge": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "random": [
+      5,
+      1,
+      1,
+      1
+    ],
+    "centroid_nearest": [
+      2,
+      3,
+      3,
+      6
+    ],
+    "minimax_radius": [
+      2,
+      3,
+      6,
+      6
+    ],
+    "max_inter_baseline": [
+      7,
+      1,
+      7,
+      7
+    ],
+    "min_inter_comm": [
+      6,
+      0,
+      5,
+      6
+    ]
+  },
+  "strategy_rows": [
+    {
+      "strategy": "current_edge",
+      "doa_rmse_pw_deg": 0.05298861593184799,
+      "pos_rmse_pw_m": 0.23191927659855904,
+      "xl_gain_pw_db": 14.736900805701445,
+      "eta_pw": 0.9301223972153162,
+      "doa_rmse_exact_deg": 0.7411038139991377,
+      "pos_rmse_exact_m": 2.6060748692441242,
+      "xl_gain_exact_db": 9.502687390483747,
+      "eta_exact": 0.2786883156263551,
+      "mean_centroid_offset_m": 4.454824288592295,
+      "mean_max_star_dist_m": 8.913289607217514,
+      "total_star_energy_m2": 1068.0483559476743,
+      "mean_inter_master_dist_m": 353.8113812751853,
+      "min_connected_rc_m": 360.0347205478938,
+      "spectral_gap_rho": 0.33333333333333337
+    },
+    {
+      "strategy": "random",
+      "doa_rmse_pw_deg": 0.04969083747945471,
+      "pos_rmse_pw_m": 0.21236555497197177,
+      "xl_gain_pw_db": 14.72803729179298,
+      "eta_pw": 0.9282260466688381,
+      "doa_rmse_exact_deg": 0.6195077646972449,
+      "pos_rmse_exact_m": 1.8466827211784282,
+      "xl_gain_exact_db": 9.402686363126303,
+      "eta_exact": 0.2723445306503263,
+      "mean_centroid_offset_m": 3.3240041548470027,
+      "mean_max_star_dist_m": 7.747543470147082,
+      "total_star_energy_m2": 826.6376012729132,
+      "mean_inter_master_dist_m": 353.2252874400667,
+      "min_connected_rc_m": 356.6816537598157,
+      "spectral_gap_rho": 0.33333333333333337
+    },
+    {
+      "strategy": "centroid_nearest",
+      "doa_rmse_pw_deg": 0.05155997447114579,
+      "pos_rmse_pw_m": 0.200252729139043,
+      "xl_gain_pw_db": 14.812665569237733,
+      "eta_pw": 0.9464911959405624,
+      "doa_rmse_exact_deg": 0.29491497481920026,
+      "pos_rmse_exact_m": 1.1437427435272578,
+      "xl_gain_exact_db": 6.590069610702253,
+      "eta_exact": 0.14251382049305042,
+      "mean_centroid_offset_m": 1.4553727481424055,
+      "mean_max_star_dist_m": 5.978038777645799,
+      "total_star_energy_m2": 506.50396780122503,
+      "mean_inter_master_dist_m": 353.64226463397176,
+      "min_connected_rc_m": 357.3426320690056,
+      "spectral_gap_rho": 0.33333333333333337
+    },
+    {
+      "strategy": "minimax_radius",
+      "doa_rmse_pw_deg": 0.05108942037387044,
+      "pos_rmse_pw_m": 0.1864737365917643,
+      "xl_gain_pw_db": 14.824151234103212,
+      "eta_pw": 0.9489976677082161,
+      "doa_rmse_exact_deg": 0.2613988707589095,
+      "pos_rmse_exact_m": 1.1385531891361442,
+      "xl_gain_exact_db": 6.24746386304683,
+      "eta_exact": 0.13170322450855265,
+      "mean_centroid_offset_m": 1.623078997792351,
+      "mean_max_star_dist_m": 5.805384538426831,
+      "total_star_energy_m2": 523.7382622647622,
+      "mean_inter_master_dist_m": 353.0182904135439,
+      "min_connected_rc_m": 357.04584497924793,
+      "spectral_gap_rho": 0.33333333333333337
+    },
+    {
+      "strategy": "max_inter_baseline",
+      "doa_rmse_pw_deg": 0.053772300423746054,
+      "pos_rmse_pw_m": 0.23716004245007014,
+      "xl_gain_pw_db": 14.678752126825213,
+      "eta_pw": 0.9177517775950963,
+      "doa_rmse_exact_deg": 0.5760915356829567,
+      "pos_rmse_exact_m": 3.311216737278252,
+      "xl_gain_exact_db": 8.913541788147665,
+      "eta_exact": 0.2433347873577399,
+      "mean_centroid_offset_m": 4.270825634738438,
+      "mean_max_star_dist_m": 8.358190332245446,
+      "total_star_energy_m2": 1021.835334882488,
+      "mean_inter_master_dist_m": 358.60271234834454,
+      "min_connected_rc_m": 361.65413832584795,
+      "spectral_gap_rho": 0.33333333333333337
+    },
+    {
+      "strategy": "min_inter_comm",
+      "doa_rmse_pw_deg": 0.05280239061129677,
+      "pos_rmse_pw_m": 0.2093817008094226,
+      "xl_gain_pw_db": 14.805357149427403,
+      "eta_pw": 0.9448997555225265,
+      "doa_rmse_exact_deg": 0.5670707795816479,
+      "pos_rmse_exact_m": 3.1537346900285272,
+      "xl_gain_exact_db": 2.628962586725714,
+      "eta_exact": 0.05724614949285847,
+      "mean_centroid_offset_m": 4.111794232844591,
+      "mean_max_star_dist_m": 8.350583369243793,
+      "total_star_energy_m2": 997.0214280727159,
+      "mean_inter_master_dist_m": 347.86359631601294,
+      "min_connected_rc_m": 352.4102462566918,
+      "spectral_gap_rho": 0.33333333333333337
+    },
+    {
+      "strategy": "virtual_centroid",
+      "doa_rmse_pw_deg": 0.052136696487754895,
+      "pos_rmse_pw_m": 0.22609108811662745,
+      "xl_gain_pw_db": 14.754773711996856,
+      "eta_pw": 0.9339580997646305,
+      "doa_rmse_exact_deg": 0.1521720798320229,
+      "pos_rmse_exact_m": 0.6865829842910934,
+      "xl_gain_exact_db": 12.193129757142376,
+      "eta_exact": 0.5178011342104465,
+      "mean_centroid_offset_m": 0.0,
+      "mean_max_star_dist_m": 4.983199125284191,
+      "total_star_energy_m2": 426.094494635122,
+      "mean_inter_master_dist_m": 353.157722692858,
+      "min_connected_rc_m": 357.3457317334281,
+      "spectral_gap_rho": 0.33333333333333337
+    }
+  ],
+  "vhf_rows": [
+    {
+      "freq_mhz": 30.0,
+      "strategy": "current_edge",
+      "pos_rmse_exact_m": 3.1869409627765433,
+      "xl_gain_exact_db": 12.166672997656446,
+      "eta_exact": 0.514656333210463
+    },
+    {
+      "freq_mhz": 30.0,
+      "strategy": "centroid_nearest",
+      "pos_rmse_exact_m": 1.682928254027355,
+      "xl_gain_exact_db": 14.475644035572806,
+      "eta_exact": 0.8758191264502806
+    },
+    {
+      "freq_mhz": 30.0,
+      "strategy": "minimax_radius",
+      "pos_rmse_exact_m": 2.041748223714213,
+      "xl_gain_exact_db": 13.764186225922142,
+      "eta_exact": 0.7434788941059114
+    },
+    {
+      "freq_mhz": 30.0,
+      "strategy": "virtual_centroid",
+      "pos_rmse_exact_m": 1.2551998726894555,
+      "xl_gain_exact_db": 14.562211779307319,
+      "eta_exact": 0.8934519470648932
+    },
+    {
+      "freq_mhz": 80.0,
+      "strategy": "current_edge",
+      "pos_rmse_exact_m": 2.8479925966927193,
+      "xl_gain_exact_db": 11.149255327387062,
+      "eta_exact": 0.40716979601320463
+    },
+    {
+      "freq_mhz": 80.0,
+      "strategy": "centroid_nearest",
+      "pos_rmse_exact_m": 1.3831340489716422,
+      "xl_gain_exact_db": 11.80580186345047,
+      "eta_exact": 0.4736201903653324
+    },
+    {
+      "freq_mhz": 80.0,
+      "strategy": "minimax_radius",
+      "pos_rmse_exact_m": 1.4078644265876625,
+      "xl_gain_exact_db": 10.334683471182295,
+      "eta_exact": 0.33753465493767704
+    },
+    {
+      "freq_mhz": 80.0,
+      "strategy": "virtual_centroid",
+      "pos_rmse_exact_m": 0.8791981752525344,
+      "xl_gain_exact_db": 13.482260670088769,
+      "eta_exact": 0.6967485742426196
+    },
+    {
+      "freq_mhz": 150.0,
+      "strategy": "current_edge",
+      "pos_rmse_exact_m": 2.8920403695133,
+      "xl_gain_exact_db": 5.487500056088098,
+      "eta_exact": 0.11056050845094227
+    },
+    {
+      "freq_mhz": 150.0,
+      "strategy": "centroid_nearest",
+      "pos_rmse_exact_m": 1.2945592842864415,
+      "xl_gain_exact_db": 5.125578971481113,
+      "eta_exact": 0.10172036709777797
+    },
+    {
+      "freq_mhz": 150.0,
+      "strategy": "minimax_radius",
+      "pos_rmse_exact_m": 1.3995733360343259,
+      "xl_gain_exact_db": 0.5748025060137729,
+      "eta_exact": 0.03567223104948828
+    },
+    {
+      "freq_mhz": 150.0,
+      "strategy": "virtual_centroid",
+      "pos_rmse_exact_m": 0.8079553815467487,
+      "xl_gain_exact_db": 11.431329866951963,
+      "eta_exact": 0.43449322443857497
+    },
+    {
+      "freq_mhz": 200.0,
+      "strategy": "current_edge",
+      "pos_rmse_exact_m": 2.909241725701869,
+      "xl_gain_exact_db": 5.88550871303805,
+      "eta_exact": 0.1211716140765496
+    },
+    {
+      "freq_mhz": 200.0,
+      "strategy": "centroid_nearest",
+      "pos_rmse_exact_m": 1.2786817572867757,
+      "xl_gain_exact_db": 6.987904237715037,
+      "eta_exact": 0.1561854040544226
+    },
+    {
+      "freq_mhz": 200.0,
+      "strategy": "minimax_radius",
+      "pos_rmse_exact_m": 1.3647371925566258,
+      "xl_gain_exact_db": 0.32454564153118376,
+      "eta_exact": 0.03367476594287988
+    },
+    {
+      "freq_mhz": 200.0,
+      "strategy": "virtual_centroid",
+      "pos_rmse_exact_m": 0.7873609772054596,
+      "xl_gain_exact_db": 9.376877416685932,
+      "eta_exact": 0.27073086031682936
+    },
+    {
+      "freq_mhz": 300.0,
+      "strategy": "current_edge",
+      "pos_rmse_exact_m": 2.8934334562718793,
+      "xl_gain_exact_db": 9.720774158193757,
+      "eta_exact": 0.2930403588610245
+    },
+    {
+      "freq_mhz": 300.0,
+      "strategy": "centroid_nearest",
+      "pos_rmse_exact_m": 1.2730749710598042,
+      "xl_gain_exact_db": 10.044937341802074,
+      "eta_exact": 0.3157502883686324
+    },
+    {
+      "freq_mhz": 300.0,
+      "strategy": "minimax_radius",
+      "pos_rmse_exact_m": 1.381447534966035,
+      "xl_gain_exact_db": 11.03739776697468,
+      "eta_exact": 0.39681656957904293
+    },
+    {
+      "freq_mhz": 300.0,
+      "strategy": "virtual_centroid",
+      "pos_rmse_exact_m": 0.7381308960135747,
+      "xl_gain_exact_db": 9.663154079200469,
+      "eta_exact": 0.2891781197547425
+    }
+  ],
+  "rotation_rows": [
+    {
+      "strategy": "current_edge",
+      "rotation_deg": 0.0,
+      "pos_rmse_m": 1.373325100157056,
+      "xl_gain_db": 6.16512766878354
+    },
+    {
+      "strategy": "current_edge",
+      "rotation_deg": 2.0,
+      "pos_rmse_m": 3.2802839444972487,
+      "xl_gain_db": 11.194953178356942
+    },
+    {
+      "strategy": "current_edge",
+      "rotation_deg": 4.0,
+      "pos_rmse_m": 6.680555508789976,
+      "xl_gain_db": 9.527273039512256
+    },
+    {
+      "strategy": "current_edge",
+      "rotation_deg": 6.0,
+      "pos_rmse_m": 10.208048309516116,
+      "xl_gain_db": 4.442327141875046
+    },
+    {
+      "strategy": "current_edge",
+      "rotation_deg": 8.0,
+      "pos_rmse_m": 13.725804384758673,
+      "xl_gain_db": -7.037080172089675
+    },
+    {
+      "strategy": "current_edge",
+      "rotation_deg": 10.0,
+      "pos_rmse_m": 17.34359092755432,
+      "xl_gain_db": -0.11878323179572756
+    },
+    {
+      "strategy": "current_edge",
+      "rotation_deg": 12.0,
+      "pos_rmse_m": 20.94598607181797,
+      "xl_gain_db": -3.798757161440051
+    },
+    {
+      "strategy": "current_edge",
+      "rotation_deg": 15.0,
+      "pos_rmse_m": 26.425165569943445,
+      "xl_gain_db": -11.660647887596436
+    },
+    {
+      "strategy": "centroid_nearest",
+      "rotation_deg": 0.0,
+      "pos_rmse_m": 0.61694248134142,
+      "xl_gain_db": 9.587036949202973
+    },
+    {
+      "strategy": "centroid_nearest",
+      "rotation_deg": 2.0,
+      "pos_rmse_m": 4.092975436458798,
+      "xl_gain_db": 11.86159894152706
+    },
+    {
+      "strategy": "centroid_nearest",
+      "rotation_deg": 4.0,
+      "pos_rmse_m": 7.707636476837168,
+      "xl_gain_db": 8.136954195797681
+    },
+    {
+      "strategy": "centroid_nearest",
+      "rotation_deg": 6.0,
+      "pos_rmse_m": 11.293422429600364,
+      "xl_gain_db": 9.312462262524384
+    },
+    {
+      "strategy": "centroid_nearest",
+      "rotation_deg": 8.0,
+      "pos_rmse_m": 14.762972863378101,
+      "xl_gain_db": 2.8270756853749486
+    },
+    {
+      "strategy": "centroid_nearest",
+      "rotation_deg": 10.0,
+      "pos_rmse_m": 18.430660829523998,
+      "xl_gain_db": 6.134581777873066
+    },
+    {
+      "strategy": "centroid_nearest",
+      "rotation_deg": 12.0,
+      "pos_rmse_m": 22.025088233939027,
+      "xl_gain_db": -11.427316229911568
+    },
+    {
+      "strategy": "centroid_nearest",
+      "rotation_deg": 15.0,
+      "pos_rmse_m": 27.475456701947305,
+      "xl_gain_db": -10.666733052663524
+    },
+    {
+      "strategy": "minimax_radius",
+      "rotation_deg": 0.0,
+      "pos_rmse_m": 1.504852023990199,
+      "xl_gain_db": 2.5470768664958947
+    },
+    {
+      "strategy": "minimax_radius",
+      "rotation_deg": 2.0,
+      "pos_rmse_m": 4.293586270070305,
+      "xl_gain_db": 10.8466066766243
+    },
+    {
+      "strategy": "minimax_radius",
+      "rotation_deg": 4.0,
+      "pos_rmse_m": 7.803870818531014,
+      "xl_gain_db": 6.1206050466984285
+    },
+    {
+      "strategy": "minimax_radius",
+      "rotation_deg": 6.0,
+      "pos_rmse_m": 11.460623347133119,
+      "xl_gain_db": 0.46103950527970516
+    },
+    {
+      "strategy": "minimax_radius",
+      "rotation_deg": 8.0,
+      "pos_rmse_m": 15.043726473447855,
+      "xl_gain_db": 4.020043321964209
+    },
+    {
+      "strategy": "minimax_radius",
+      "rotation_deg": 10.0,
+      "pos_rmse_m": 18.738591763750165,
+      "xl_gain_db": -5.726368421255531
+    },
+    {
+      "strategy": "minimax_radius",
+      "rotation_deg": 12.0,
+      "pos_rmse_m": 22.34774088649783,
+      "xl_gain_db": 2.712464499563294
+    },
+    {
+      "strategy": "minimax_radius",
+      "rotation_deg": 15.0,
+      "pos_rmse_m": 27.90777926831824,
+      "xl_gain_db": -6.457820749480925
+    },
+    {
+      "strategy": "max_inter_baseline",
+      "rotation_deg": 0.0,
+      "pos_rmse_m": 3.5951661668012,
+      "xl_gain_db": 5.642020622093539
+    },
+    {
+      "strategy": "max_inter_baseline",
+      "rotation_deg": 2.0,
+      "pos_rmse_m": 5.136586545241886,
+      "xl_gain_db": 12.490803079412034
+    },
+    {
+      "strategy": "max_inter_baseline",
+      "rotation_deg": 4.0,
+      "pos_rmse_m": 8.02512299298597,
+      "xl_gain_db": 6.421792538377779
+    },
+    {
+      "strategy": "max_inter_baseline",
+      "rotation_deg": 6.0,
+      "pos_rmse_m": 11.25371149723425,
+      "xl_gain_db": 8.681528999423524
+    },
+    {
+      "strategy": "max_inter_baseline",
+      "rotation_deg": 8.0,
+      "pos_rmse_m": 14.6628499117504,
+      "xl_gain_db": 5.081804517786804
+    },
+    {
+      "strategy": "max_inter_baseline",
+      "rotation_deg": 10.0,
+      "pos_rmse_m": 18.169800958311882,
+      "xl_gain_db": 1.8159636425048828
+    },
+    {
+      "strategy": "max_inter_baseline",
+      "rotation_deg": 12.0,
+      "pos_rmse_m": 21.69401656409004,
+      "xl_gain_db": -5.243141506496779
+    },
+    {
+      "strategy": "max_inter_baseline",
+      "rotation_deg": 15.0,
+      "pos_rmse_m": 27.044206970579104,
+      "xl_gain_db": -10.876973054328701
+    }
+  ],
+  "elapsed_s": 127.60993839998264
+}

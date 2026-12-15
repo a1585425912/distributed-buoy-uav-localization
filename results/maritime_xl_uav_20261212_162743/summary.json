@@ -1,0 +1,137 @@
+{
+  "elapsed_seconds": 77.1056324000092,
+  "output_dir": "D:\\git\\new_experiment\\results\\maritime_xl_uav_20261212_162743",
+  "regime_metrics": {
+    "carrier_freq_hz": 150000000.0,
+    "wavelength_m": 2.0,
+    "spacing_m": 1.0,
+    "num_subarrays": 4,
+    "elements_per_subarray": 9,
+    "total_elements": 36,
+    "d_sub_m": 2.8284271247461903,
+    "r_rayleigh_sub_m": 8.000000000000002,
+    "d_global_m": 229.1025971044414,
+    "r_rayleigh_global_m": 52488.0,
+    "slant_ranges_m": [
+      165.0,
+      149.41552797483934,
+      131.33925536563697,
+      154.6770829825802
+    ],
+    "min_slant_range_m": 131.33925536563697,
+    "max_slant_range_m": 165.0,
+    "true_az_deg": [
+      40.36453657309736,
+      125.8376529542783,
+      -130.2363583092738,
+      -36.384351815835885
+    ],
+    "true_el_deg": [
+      37.305200965785076,
+      42.01109360062503,
+      49.58662469189458,
+      40.27884831684887
+    ],
+    "max_intra_subarray_phase_err_rad": 0.02386348910582134,
+    "max_intra_subarray_phase_err_deg": 1.3672772102199815,
+    "hybrid_vs_exact_corr_sq": 0.9999399056194139
+  },
+  "experiment_1": {
+    "snr_db": 10.0,
+    "num_snapshots": 200,
+    "rician_k_db": 15.0,
+    "err_two_step_ls_m": 1.083923332293813,
+    "err_two_step_gn_m": 0.9498345568522002,
+    "err_nc_dpd_m": 0.5836955147298356,
+    "err_coherent_nf_m": 0.20115775868023072,
+    "est_az_deg": [
+      40.51235101972733,
+      126.50024475145761,
+      -130.40741875755683,
+      -36.29260149277009
+    ],
+    "est_el_deg": [
+      37.73163178582807,
+      40.845383855974816,
+      50.23907139072766,
+      39.55609005410459
+    ],
+    "crlb_doa_az_deg": [
+      0.16552829950402076,
+      0.16027019144684992,
+      0.16125951742876232,
+      0.1616523593939644
+    ],
+    "crlb_doa_el_deg": [
+      0.2172460400006255,
+      0.17792878767459222,
+      0.1373075313738619,
+      0.19075663363814405
+    ],
+    "nmse_db_local_svd": -33.16326606559065,
+    "nmse_db_global_svd": -33.14122497514202,
+    "nmse_db_param_ff": -17.977041982949878,
+    "nmse_db_param_nf": -17.384681578402514,
+    "nmse_db_hybrid": -33.24203076752868
+  },
+  "experiment_2_los_snr10": {
+    "rmse_two_step_ls": 0.46550567584650326,
+    "rmse_two_step_gn": 0.44416606654974855,
+    "rmse_nc_dpd": 0.43509909216395215,
+    "rmse_coherent_nf": 0.06849109441257563,
+    "crlb_nc_3d": 0.4158707845398126,
+    "crlb_coh_3d": 0.07613861199336874,
+    "nmse_db_local_svd": -33.38035617009059,
+    "nmse_db_global_svd": -33.0921160015859,
+    "nmse_db_param_ff": -39.41849185191566,
+    "nmse_db_param_nf": -41.05777113619449,
+    "nmse_db_hybrid": -41.04165689346986
+  },
+  "experiment_2_los_snr20": {
+    "rmse_two_step_ls": 0.13596993864178583,
+    "rmse_two_step_gn": 0.12467249129590591,
+    "rmse_nc_dpd": 0.11996441050186656,
+    "rmse_coherent_nf": 0.019945565609770566,
+    "crlb_nc_3d": 0.13086363891655078,
+    "crlb_coh_3d": 0.02404711138937237,
+    "nmse_db_local_svd": -43.56012582612695,
+    "nmse_db_global_svd": -43.401924289513886,
+    "nmse_db_param_ff": -42.08075760449756,
+    "nmse_db_param_nf": -42.246475979973525,
+    "nmse_db_hybrid": -45.4449901617058
+  },
+  "experiment_2_rician_snr10": {
+    "rmse_two_step_ls": 3.52790451752824,
+    "rmse_two_step_gn": 3.461076421583977,
+    "rmse_nc_dpd": 3.3549029670122854,
+    "rmse_coherent_nf": 3.126663033722772,
+    "crlb_nc_3d": 0.4158707845398126,
+    "crlb_coh_3d": 0.07613861199336874,
+    "nmse_db_local_svd": -33.45527773871468,
+    "nmse_db_global_svd": -33.3090154872781,
+    "nmse_db_param_ff": -16.1335357242936,
+    "nmse_db_param_nf": -15.447849409564768,
+    "nmse_db_hybrid": -33.35733631384255
+  },
+  "experiment_2_rician_snr20": {
+    "rmse_two_step_ls": 4.040211762829501,
+    "rmse_two_step_gn": 3.7278028329881057,
+    "rmse_nc_dpd": 3.574803262582043,
+    "rmse_coherent_nf": 3.235112344467471,
+    "crlb_nc_3d": 0.13086363891655078,
+    "crlb_coh_3d": 0.02404711138937237,
+    "nmse_db_local_svd": -43.09922596092419,
+    "nmse_db_global_svd": -42.81996548053343,
+    "nmse_db_param_ff": -16.302075077969914,
+    "nmse_db_param_nf": -15.566118066989132,
+    "nmse_db_hybrid": -42.82977188314934
+  },
+  "figures": [
+    "D:\\git\\new_experiment\\results\\maritime_xl_uav_20261212_162743\\figures\\fig1_geometry_and_subarrays.png",
+    "D:\\git\\new_experiment\\results\\maritime_xl_uav_20261212_162743\\figures\\fig2_local_farfield_doa.png",
+    "D:\\git\\new_experiment\\results\\maritime_xl_uav_20261212_162743\\figures\\fig3_global_nearfield_spectrum.png",
+    "D:\\git\\new_experiment\\results\\maritime_xl_uav_20261212_162743\\figures\\fig4_rmse_vs_snr.png",
+    "D:\\git\\new_experiment\\results\\maritime_xl_uav_20261212_162743\\figures\\fig5_blind_channel_nmse.png",
+    "D:\\git\\new_experiment\\results\\maritime_xl_uav_20261212_162743\\figures\\fig6_sensitivity_snapshots_rician.png"
+  ]
+}

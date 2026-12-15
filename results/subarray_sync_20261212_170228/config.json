@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "mc": 40,
+  "mc_loc": 30,
+  "mc_imp": 35,
+  "quick": false,
+  "uav_pos_m": [
+    20.0,
+    15.0,
+    100.0
+  ],
+  "uav_snr_db": 10.0,
+  "sync_cfg": {
+    "carrier_freq_hz": 150000000.0,
+    "fs_sync_hz": 20000.0,
+    "num_sync_samples": 128,
+    "guard_gap_s": 0.001,
+    "fs_listen_hz": 20000.0,
+    "num_listen_snapshots": 200,
+    "cfo_std_hz": 150.0,
+    "lr_max_lag": 8
+  }
+}

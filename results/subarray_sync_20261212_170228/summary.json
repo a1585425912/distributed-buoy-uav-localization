@@ -1,0 +1,157 @@
+{
+  "elapsed_seconds": 52.470377200006624,
+  "output_dir": "D:\\git\\new_experiment\\results\\subarray_sync_20261212_170228",
+  "holdover_30ms_efficiency": {
+    "ideal": 1.0,
+    "unsynced": 0.12507142642386904,
+    "phase_only": 0.10574175997512764,
+    "lr_1hop": 0.9270090362960741,
+    "ml_1hop": 0.9818154885027365,
+    "ml_2hop": 0.977143768054733
+  },
+  "exp_b_snr15": {
+    "phase_only": {
+      "cfo_rmse_hz": 207.5509103946067,
+      "phase_mid_rmse_deg": 97.26930158959362
+    },
+    "lr_1hop": {
+      "cfo_rmse_hz": 1.8880635486505555,
+      "phase_mid_rmse_deg": 6.3243380170481975
+    },
+    "ml_1hop": {
+      "cfo_rmse_hz": 0.9934079580480366,
+      "phase_mid_rmse_deg": 3.4368349424818536
+    },
+    "ml_2hop": {
+      "cfo_rmse_hz": 1.1961140882516508,
+      "phase_mid_rmse_deg": 5.834410958070311
+    },
+    "ml_irregular": {
+      "cfo_rmse_hz": 0.9553940719426773,
+      "phase_mid_rmse_deg": 3.193430900406947
+    }
+  },
+  "exp_b_crlb_snr15": {
+    "cfo_rmse_hz": 0.95746752363746,
+    "phase_mid_rmse_deg": 3.234438811429341
+  },
+  "exp_c_ideal": {
+    "ideal_doa_deg": 0.21622062682881993,
+    "crlb_doa_deg": 0.21894688349248545,
+    "ideal_gn_m": 0.4187346996539891,
+    "ideal_nc_m": 0.38021097449269675,
+    "crlb_nc_m": 0.4158707845398126
+  },
+  "exp_c_snr15": {
+    "unsynced": {
+      "doa_rmse_deg": 84.27330204388063,
+      "rmse_two_step_gn_m": 654403.7424582625,
+      "rmse_nc_dpd_m": 205.7660136825877
+    },
+    "phase_only": {
+      "doa_rmse_deg": 88.10305426815205,
+      "rmse_two_step_gn_m": 674187.4182922281,
+      "rmse_nc_dpd_m": 17206892603.722233
+    },
+    "lr_1hop": {
+      "doa_rmse_deg": 1.5284157742575106,
+      "rmse_two_step_gn_m": 3.428456606648235,
+      "rmse_nc_dpd_m": 3.4019949380452976
+    },
+    "ml_1hop": {
+      "doa_rmse_deg": 0.7449852058232813,
+      "rmse_two_step_gn_m": 1.4683813836212118,
+      "rmse_nc_dpd_m": 1.470837555182046
+    },
+    "ml_2hop": {
+      "doa_rmse_deg": 1.6998124572766464,
+      "rmse_two_step_gn_m": 3.234904679599355,
+      "rmse_nc_dpd_m": 3.1646969925419546
+    }
+  },
+  "exp_c_snr25": {
+    "unsynced": {
+      "doa_rmse_deg": 85.00576219738882,
+      "rmse_two_step_gn_m": 638815.0636382776,
+      "rmse_nc_dpd_m": 179.9782517290822
+    },
+    "phase_only": {
+      "doa_rmse_deg": 80.70379559879589,
+      "rmse_two_step_gn_m": 650848.2742847651,
+      "rmse_nc_dpd_m": 143.44619284229955
+    },
+    "lr_1hop": {
+      "doa_rmse_deg": 0.5174000648730949,
+      "rmse_two_step_gn_m": 1.0078209116384431,
+      "rmse_nc_dpd_m": 0.9541422016851034
+    },
+    "ml_1hop": {
+      "doa_rmse_deg": 0.3204804993163136,
+      "rmse_two_step_gn_m": 0.6732830844278811,
+      "rmse_nc_dpd_m": 0.6310827293441298
+    },
+    "ml_2hop": {
+      "doa_rmse_deg": 0.5818300092366278,
+      "rmse_two_step_gn_m": 1.1468645826780035,
+      "rmse_nc_dpd_m": 1.1292253925846063
+    }
+  },
+  "exp_d_dist_err": {
+    "phase_mid_rmse_deg": [
+      1.8066246259207333,
+      2.537196706575887,
+      4.02830390208952,
+      7.554607547643024,
+      18.387064504885455,
+      35.351436526069485
+    ],
+    "doa_rmse_deg": [
+      0.42914353212877604,
+      0.5940968492287572,
+      1.0284644486750256,
+      2.163492421354938,
+      5.280664870512816,
+      13.130587419334
+    ]
+  },
+  "exp_d_rician": {
+    "k_labels": [
+      "5 dB",
+      "10 dB",
+      "15 dB",
+      "20 dB",
+      "30 dB",
+      "LoS"
+    ],
+    "phase_mid_rmse_deg": [
+      23.89383239174671,
+      13.955337108025061,
+      7.175245949361699,
+      4.424118826608982,
+      2.2988653947822666,
+      1.7687867538457356
+    ],
+    "phase_mid_rmse_2hop_deg": [
+      31.064991930382583,
+      17.505181278133186,
+      8.484758718171364,
+      6.224698798692016,
+      3.331777076258802,
+      3.1060142198106506
+    ],
+    "phase_mid_rmse_pn05_deg": [
+      27.258024700403542,
+      14.948486863747085,
+      9.400480245163195,
+      6.8688142653815545,
+      4.724482660513221,
+      5.2389706494499455
+    ]
+  },
+  "figures": [
+    "D:\\git\\new_experiment\\results\\subarray_sync_20261212_170228\\figures\\fig1_sync_topology_and_holdover.png",
+    "D:\\git\\new_experiment\\results\\subarray_sync_20261212_170228\\figures\\fig2_sync_cfo_phase_vs_snr.png",
+    "D:\\git\\new_experiment\\results\\subarray_sync_20261212_170228\\figures\\fig3_sync_to_uav_localization.png",
+    "D:\\git\\new_experiment\\results\\subarray_sync_20261212_170228\\figures\\fig4_sync_distance_and_multipath.png"
+  ]
+}

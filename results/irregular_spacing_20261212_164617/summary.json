@@ -1,0 +1,230 @@
+{
+  "elapsed_seconds": 117.47023869999975,
+  "output_dir": "D:\\git\\new_experiment\\results\\irregular_spacing_20261212_164617",
+  "regimes": {
+    "regular_ura": {
+      "carrier_freq_hz": 150000000.0,
+      "wavelength_m": 2.0,
+      "spacing_m": 1.0,
+      "num_subarrays": 4,
+      "elements_per_subarray": 9,
+      "total_elements": 36,
+      "d_sub_m": 2.8284271247461903,
+      "d_sub_per_subarray_m": [
+        2.8284271247461903,
+        2.8284271247461903,
+        2.8284271247461903,
+        2.8284271247461903
+      ],
+      "min_inter_buoy_spacing_m": 1.0,
+      "max_nearest_neighbor_m": 1.0,
+      "r_rayleigh_sub_m": 8.000000000000002,
+      "d_global_m": 229.1025971044414,
+      "r_rayleigh_global_m": 52488.0,
+      "slant_ranges_m": [
+        165.0,
+        149.41552797483934,
+        131.33925536563697,
+        154.6770829825802
+      ],
+      "min_slant_range_m": 131.33925536563697,
+      "max_slant_range_m": 165.0,
+      "true_az_deg": [
+        40.36453657309736,
+        125.8376529542783,
+        -130.2363583092738,
+        -36.384351815835885
+      ],
+      "true_el_deg": [
+        37.305200965785076,
+        42.01109360062503,
+        49.58662469189458,
+        40.27884831684887
+      ],
+      "max_intra_subarray_phase_err_rad": 0.02386348910582134,
+      "max_intra_subarray_phase_err_deg": 1.3672772102199815,
+      "hybrid_vs_exact_corr_sq": 0.9999399056194139
+    },
+    "scrambled_compact": {
+      "carrier_freq_hz": 150000000.0,
+      "wavelength_m": 2.0,
+      "spacing_m": 1.0362230398062275,
+      "num_subarrays": 4,
+      "elements_per_subarray": 9,
+      "total_elements": 36,
+      "d_sub_m": 4.105997532732351,
+      "d_sub_per_subarray_m": [
+        4.105997532732351,
+        3.763743914296426,
+        3.8849012301923342,
+        3.8429719954410135
+      ],
+      "min_inter_buoy_spacing_m": 0.6065636356401369,
+      "max_nearest_neighbor_m": 1.668982342281061,
+      "r_rayleigh_sub_m": 16.859215738804153,
+      "d_global_m": 229.55382831500037,
+      "r_rayleigh_global_m": 52694.96009407267,
+      "slant_ranges_m": [
+        172.81112581408942,
+        148.5605255181721,
+        131.6214341401658,
+        152.13136569553137
+      ],
+      "min_slant_range_m": 131.6214341401658,
+      "max_slant_range_m": 172.81112581408942,
+      "true_az_deg": [
+        42.475962968540266,
+        128.25000086079757,
+        -128.65054482458356,
+        -41.058787735470716
+      ],
+      "true_el_deg": [
+        35.35680211543282,
+        42.30881676036062,
+        49.44257540497475,
+        41.09630472779232
+      ],
+      "max_intra_subarray_phase_err_rad": 0.041783525425477676,
+      "max_intra_subarray_phase_err_deg": 2.394019660057438,
+      "hybrid_vs_exact_corr_sq": 0.9998537423846474
+    },
+    "scrambled_sparse": {
+      "carrier_freq_hz": 150000000.0,
+      "wavelength_m": 2.0,
+      "spacing_m": 1.6101043273333961,
+      "num_subarrays": 4,
+      "elements_per_subarray": 9,
+      "total_elements": 36,
+      "d_sub_m": 7.3621383474711495,
+      "d_sub_per_subarray_m": [
+        5.600422537826923,
+        7.3621383474711495,
+        6.321498348029933,
+        6.803454542736953
+      ],
+      "min_inter_buoy_spacing_m": 1.0240027845758544,
+      "max_nearest_neighbor_m": 2.70181317543441,
+      "r_rayleigh_sub_m": 54.20108104730523,
+      "d_global_m": 225.5909174994286,
+      "r_rayleigh_global_m": 50891.262058234,
+      "slant_ranges_m": [
+        158.81541271700752,
+        147.5504564595812,
+        135.2891769047781,
+        152.52526252337333
+      ],
+      "min_slant_range_m": 135.2891769047781,
+      "max_slant_range_m": 158.81541271700752,
+      "true_az_deg": [
+        48.41964687217445,
+        119.93678407872048,
+        -118.49611195561337,
+        -41.541780290254636
+      ],
+      "true_el_deg": [
+        39.025175791089886,
+        42.666843139834505,
+        47.65969072091424,
+        40.96736857982852
+      ],
+      "max_intra_subarray_phase_err_rad": 0.1436856907590645,
+      "max_intra_subarray_phase_err_deg": 8.23258365691629,
+      "hybrid_vs_exact_corr_sq": 0.9985036906242808
+    }
+  },
+  "los_snr30_by_topo": {
+    "regular_ura": {
+      "rmse_two_step_gn": 0.04258118059837249,
+      "rmse_nc_dpd": 0.0420392412688627,
+      "rmse_coherent_nf_hybrid": 0.013266729330157625,
+      "rmse_coherent_nf_exact": 0.00823368018784312,
+      "crlb_nc_3d": 0.04136221991105398,
+      "crlb_coh_3d": 0.0076034139729203205
+    },
+    "scrambled_compact": {
+      "rmse_two_step_gn": 0.13891635107320335,
+      "rmse_nc_dpd": 0.13706087456997215,
+      "rmse_coherent_nf_hybrid": 0.04675330389696024,
+      "rmse_coherent_nf_exact": 0.012080956909831067,
+      "crlb_nc_3d": 0.03124016156587649,
+      "crlb_coh_3d": 0.016172036778567666
+    },
+    "scrambled_sparse": {
+      "rmse_two_step_gn": 0.27364858443379486,
+      "rmse_nc_dpd": 0.1991420349383279,
+      "rmse_coherent_nf_hybrid": 0.2031602866895948,
+      "rmse_coherent_nf_exact": 0.00901343088426443,
+      "crlb_nc_3d": 0.01943346047032892,
+      "crlb_coh_3d": 0.008831161060434961
+    }
+  },
+  "rician_snr30_by_topo": {
+    "regular_ura": {
+      "rmse_two_step_gn": 3.4666356750725926,
+      "rmse_nc_dpd": 3.275681365070269,
+      "rmse_coherent_nf_hybrid": 2.620340296480696,
+      "rmse_coherent_nf_exact": 2.619538840109881,
+      "crlb_nc_3d": 0.04136221991105398,
+      "crlb_coh_3d": 0.0076034139729203205
+    },
+    "scrambled_compact": {
+      "rmse_two_step_gn": 3.0038318614302844,
+      "rmse_nc_dpd": 2.6013907994975995,
+      "rmse_coherent_nf_hybrid": 2.995915386083455,
+      "rmse_coherent_nf_exact": 3.1120843462565313,
+      "crlb_nc_3d": 0.03124016156587649,
+      "crlb_coh_3d": 0.016172036778567666
+    },
+    "scrambled_sparse": {
+      "rmse_two_step_gn": 1.7077863391277497,
+      "rmse_nc_dpd": 1.414636885066765,
+      "rmse_coherent_nf_hybrid": 0.8304488555062464,
+      "rmse_coherent_nf_exact": 0.600703984857589,
+      "crlb_nc_3d": 0.01943346047032892,
+      "crlb_coh_3d": 0.008831161060434961
+    }
+  },
+  "calibration_mismatch_snr30": [
+    {
+      "sigma_lambda": 0.0,
+      "rmse_two_step_gn": 0.03337532322367646,
+      "rmse_nc_dpd": 0.030660568781407698,
+      "rmse_coherent_nf_exact": 0.007019543016517362
+    },
+    {
+      "sigma_lambda": 0.02,
+      "rmse_two_step_gn": 2.514575680835853,
+      "rmse_nc_dpd": 2.486866737061492,
+      "rmse_coherent_nf_exact": 1.6166651200942166
+    },
+    {
+      "sigma_lambda": 0.05,
+      "rmse_two_step_gn": 6.760725390607364,
+      "rmse_nc_dpd": 6.631895564532729,
+      "rmse_coherent_nf_exact": 7.848046572242702
+    },
+    {
+      "sigma_lambda": 0.1,
+      "rmse_two_step_gn": 13.475494790833498,
+      "rmse_nc_dpd": 13.628864834223736,
+      "rmse_coherent_nf_exact": 13.596943587011623
+    },
+    {
+      "sigma_lambda": 0.2,
+      "rmse_two_step_gn": 72.6028888684216,
+      "rmse_nc_dpd": 28.105022298022575,
+      "rmse_coherent_nf_exact": 30.692948550498397
+    },
+    {
+      "sigma_lambda": 0.35,
+      "rmse_two_step_gn": 485629.22943488555,
+      "rmse_nc_dpd": 125.3978935918948,
+      "rmse_coherent_nf_exact": 124.07819401530405
+    }
+  ],
+  "figures": [
+    "D:\\git\\new_experiment\\results\\irregular_spacing_20261212_164617\\figures\\fig1_irregular_topologies_spectra.png",
+    "D:\\git\\new_experiment\\results\\irregular_spacing_20261212_164617\\figures\\fig2_irregular_rmse_vs_snr.png",
+    "D:\\git\\new_experiment\\results\\irregular_spacing_20261212_164617\\figures\\fig3_unknown_spacing_mismatch.png"
+  ]
+}
