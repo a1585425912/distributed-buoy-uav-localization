@@ -1,5 +1,6 @@
-# Reference papers (excluded from public repo)
+# Reference papers and private transcripts (excluded from public repo)
 papers/
+*逐字稿*.md
 
 # Python caches
 __pycache__/

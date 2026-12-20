@@ -18,6 +18,7 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from distributed_uav import (  # noqa: E402
+    PHYSICAL_STRATEGIES,
     BuoyFieldModel,
     LinearDriftModel,
     OracleCalibration,
@@ -25,6 +26,7 @@ from distributed_uav import (  # noqa: E402
     StaticInitialCalibration,
     build_stage1_system,
     is_connected_graph,
+    re_elect_subarray_masters,
     run_monte_carlo_sweep,
     run_trajectory_simulation,
 )
@@ -53,6 +55,7 @@ def _run_stage2_readiness_check(
     field_stage1: BuoyFieldModel,
     topology,
     uav_model,
+    wave_model: str = "plane_wave",
 ) -> dict:
     """Verify Stage-2 interfaces 1-3 by injecting 0.3 m/s buoy drift."""
     rng_drift = np.random.default_rng(config.seed + 9000)
@@ -81,6 +84,7 @@ def _run_stage2_readiness_check(
         uav_model=uav_model,
         rng=np.random.default_rng(config.seed + 9100),
         record_consensus_history=False,
+        wave_model=wave_model,
     )
 
     # Oracle calibrated (Interfaces 2 & 3 track true drifting geometry)
@@ -98,6 +102,7 @@ def _run_stage2_readiness_check(
         uav_model=uav_model,
         rng=np.random.default_rng(config.seed + 9100),
         record_consensus_history=False,
+        wave_model=wave_model,
     )
 
     last_t = config.num_frames - 1
@@ -134,6 +139,20 @@ def main() -> None:
         help="Path to SimulationConfig JSON file.",
     )
     parser.add_argument("--mc-trials", type=int, default=20, help="Monte Carlo trials per point.")
+    parser.add_argument(
+        "--wave-model",
+        type=str,
+        choices=["plane_wave", "exact_spherical"],
+        default="plane_wave",
+        help="Snapshot signal generation model ('plane_wave' or 'exact_spherical').",
+    )
+    parser.add_argument(
+        "--master-strategy",
+        type=str,
+        choices=list(PHYSICAL_STRATEGIES),
+        default="current_edge",
+        help="Master-node election strategy within each subarray.",
+    )
     parser.add_argument("--output-dir", type=str, default=None, help="Optional output directory.")
     parser.add_argument("--seed", type=int, default=None, help="Optional RNG seed override.")
     args = parser.parse_args()
@@ -146,21 +165,42 @@ def main() -> None:
         config = SimulationConfig.from_dict(cfg_dict)
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    dir_parts = ["stage1_static_buoy"]
+    if args.wave_model != "plane_wave":
+        dir_parts.append(args.wave_model)
+    if args.master_strategy != "current_edge":
+        dir_parts.append(args.master_strategy)
+    dir_parts.append(timestamp)
+    default_dir_name = "_".join(dir_parts)
     out_dir = (
         Path(args.output_dir)
         if args.output_dir is not None
-        else ROOT / "results" / f"stage1_static_buoy_{timestamp}"
+        else ROOT / "results" / default_dir_name
     )
     fig_dir = out_dir / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
     config.save_json(out_dir / "config.json")
 
-    # 1. Build Stage-1 system & print validation report
+    # 1. Build Stage-1 system & optionally re-elect subarray masters
     field, topology, uav_model = build_stage1_system(config)
+    field, topology, master_metrics = re_elect_subarray_masters(
+        field,
+        strategy=args.master_strategy,
+        comm_radius_m=config.comm_radius_m,
+        rng=np.random.default_rng(config.seed + 50),
+    )
     print("=== Stage-1 Distributed Maritime Buoy UAV Localization ===")
     print(
         f"N={topology.num_nodes} buoys (K={topology.num_subarrays} subarrays x M={topology.elements_per_subarray}), "
-        f"fc={config.carrier_freq_hz/1e6:.1f} MHz, lambda={config.wavelength:.2f} m"
+        f"fc={config.carrier_freq_hz/1e6:.1f} MHz, lambda={config.wavelength:.2f} m, "
+        f"wave_model={args.wave_model}, master_strategy={args.master_strategy}, mc_trials={args.mc_trials}"
+    )
+    print(
+        f"Master election: indices={list(master_metrics['elected_original_indices'])}, "
+        f"centroid_offset={master_metrics['mean_centroid_offset_m']:.2f} m, "
+        f"max_star_dist={master_metrics['mean_max_star_dist_m']:.2f} m, "
+        f"star_energy={master_metrics['total_star_energy_m2']:.1f} m^2, "
+        f"inter_master={master_metrics['mean_inter_master_dist_m']:.2f} m"
     )
     print(
         f"G connected={is_connected_graph(topology.global_adjacency)}, "
@@ -176,7 +216,13 @@ def main() -> None:
         )
 
     # 2. Full 31-frame dynamic UAV tracking simulation
-    traj_res = run_trajectory_simulation(config, field=field, topology=topology, uav_model=uav_model)
+    traj_res = run_trajectory_simulation(
+        config,
+        field=field,
+        topology=topology,
+        uav_model=uav_model,
+        wave_model=args.wave_model,
+    )
     print("\n--- Trajectory Simulation Summary ---")
     for key, val in traj_res.summary.items():
         print(f"  {key}: {val}")
@@ -218,6 +264,10 @@ def main() -> None:
         snr_db_list=snr_list,
         snapshot_list=snap_list,
         num_trials=args.mc_trials,
+        wave_model=args.wave_model,
+        field=field,
+        topology=topology,
+        uav_model=uav_model,
     )
     _write_csv(out_dir / "snr_sweep.csv", list(snr_rows[0].keys()), snr_rows)
     _write_csv(out_dir / "snapshot_sweep.csv", list(snap_rows[0].keys()), snap_rows)
@@ -231,7 +281,9 @@ def main() -> None:
         )
 
     # 4. Stage-2 interface readiness check
-    stage2_check = _run_stage2_readiness_check(config, field, topology, uav_model)
+    stage2_check = _run_stage2_readiness_check(
+        config, field, topology, uav_model, wave_model=args.wave_model
+    )
     print("\n--- Stage-2 Reserved Interface Readiness Check (0.2-0.4 m/s drift) ---")
     for key, val in stage2_check.items():
         print(f"  {key}: {val}")
@@ -246,6 +298,7 @@ def main() -> None:
         np.random.default_rng(config.seed + 3000),
         config,
         fig_dir / "fig2_2d_music_spectra.png",
+        wave_model=args.wave_model,
     )
     plot_consensus_convergence(
         traj_res, topology, mid_frame, fig_dir / "fig3_consensus_convergence.png"
@@ -261,11 +314,24 @@ def main() -> None:
         mid_frame,
         args.mc_trials,
         fig_dir / "fig_2_consensus_localization_error.png",
+        wave_model=args.wave_model,
     )
     plot_nearfield_array(field, topology, traj_res, mid_frame, fig_dir / "fig_3_nearfield_array.png")
 
     elapsed_s = time.perf_counter() - t_start
     summary_payload = {
+        "wave_model": args.wave_model,
+        "master_strategy": args.master_strategy,
+        "master_selection_metrics": {
+            "elected_original_indices": list(master_metrics["elected_original_indices"]),
+            "mean_centroid_offset_m": master_metrics["mean_centroid_offset_m"],
+            "mean_max_star_dist_m": master_metrics["mean_max_star_dist_m"],
+            "total_star_energy_m2": master_metrics["total_star_energy_m2"],
+            "mean_inter_master_dist_m": master_metrics["mean_inter_master_dist_m"],
+            "min_connected_rc_m": master_metrics["min_connected_rc_m"],
+            "spectral_gap_rho": master_metrics["spectral_gap_rho"],
+        },
+        "mc_trials": int(args.mc_trials),
         "stage1_trajectory_summary": traj_res.summary,
         "topology": {
             "num_nodes": topology.num_nodes,

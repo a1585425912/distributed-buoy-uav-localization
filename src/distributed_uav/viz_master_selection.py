@@ -24,6 +24,7 @@ _SHORT_LABELS = {
     "minimax_radius": "Minimax\nRadius",
     "max_inter_baseline": "Max Inter\nBaseline",
     "min_inter_comm": "Min Inter\nComm",
+    "composite_comm": "Composite\nComm",
     "virtual_centroid": "Virtual\nCentroid",
 }
 

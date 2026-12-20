@@ -250,6 +250,29 @@ class TestDistributedUAVStage1(unittest.TestCase):
         self.assertGreater(res_uncal.summary["dist_pos_rmse_m"], res_oracle.summary["dist_pos_rmse_m"] + 1.0)
         self.assertLess(res_oracle.summary["dist_pos_rmse_m"], 2.5)
 
+    def test_8_exact_spherical_wave_model(self) -> None:
+        res = run_trajectory_simulation(
+            self.config,
+            field=self.field,
+            topology=self.topology,
+            uav_model=self.uav_model,
+            rng=np.random.default_rng(777),
+            record_consensus_history=False,
+            wave_model="exact_spherical",
+        )
+        self.assertEqual(res.summary["wave_model"], "exact_spherical")
+        self.assertLess(res.summary["max_consensus_gap_m"], 1e-6)
+        self.assertLess(res.summary["dist_pos_rmse_m"], 5.0)
+        with self.assertRaises(ValueError):
+            run_trajectory_simulation(
+                self.config,
+                field=self.field,
+                topology=self.topology,
+                uav_model=self.uav_model,
+                record_consensus_history=False,
+                wave_model="invalid_model",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

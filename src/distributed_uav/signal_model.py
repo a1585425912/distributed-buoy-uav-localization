@@ -32,6 +32,18 @@ def farfield_steering_vector(
     raise ValueError("u_vec must have shape (3,) or (G, 3).")
 
 
+def exact_spherical_steering_vector(
+    true_positions: np.ndarray, uav_pos: np.ndarray, wavelength: float
+) -> np.ndarray:
+    """Compute exact spherical-wave relative steering vector exp(-j * k0 * (r_m - r_master))."""
+    pos = np.asarray(true_positions, dtype=float)
+    uav = np.asarray(uav_pos, dtype=float)
+    ranges_elem = np.linalg.norm(uav[None, :] - pos, axis=1)
+    r_master = float(ranges_elem[0])
+    k0 = 2.0 * np.pi / float(wavelength)
+    return np.exp(-1j * k0 * (ranges_elem - r_master))
+
+
 def _complex_circular_normal(
     rng: np.random.Generator, variance: float, size: tuple[int, ...] | int
 ) -> np.ndarray:
@@ -96,3 +108,106 @@ def generate_subarray_snapshots(
         "steering_true": a_true,
         "source_signal": s,
     }
+
+
+def generate_exact_spherical_snapshots(
+    true_positions: np.ndarray,
+    uav_pos: np.ndarray,
+    wavelength: float,
+    num_snapshots: int,
+    snr_db: float,
+    rng: np.random.Generator,
+    snr_mode: str = "fixed_snr",
+    signal_power: float = 1.0,
+    path_loss_ref_range_m: float = 250.0,
+    source_signal: np.ndarray | None = None,
+) -> dict:
+    """Generate snapshots using exact spherical-wave ranges ||p_u - p_{k,m}||_2."""
+    pos = np.asarray(true_positions, dtype=float)
+    uav = np.asarray(uav_pos, dtype=float)
+    m_k = pos.shape[0]
+    r_master = float(np.linalg.norm(uav - pos[0]))
+    a_exact = exact_spherical_steering_vector(pos, uav, wavelength)
+
+    snr_linear = 10.0 ** (float(snr_db) / 10.0)
+    sigma_s2 = float(signal_power)
+    phase_k = float(rng.uniform(0.0, 2.0 * np.pi))
+    if snr_mode == "fixed_snr":
+        alpha_mag = 1.0
+    elif snr_mode == "path_loss":
+        alpha_mag = float(path_loss_ref_range_m) / max(r_master, 1e-3)
+    else:
+        raise ValueError(f"Unsupported snr_mode: {snr_mode}")
+
+    alpha_k = alpha_mag * np.exp(1j * phase_k)
+    sigma_n2 = sigma_s2 / snr_linear
+
+    if source_signal is None:
+        s = _complex_circular_normal(rng, sigma_s2, size=(num_snapshots,))
+    else:
+        s = np.asarray(source_signal, dtype=complex)
+        if s.shape != (num_snapshots,):
+            raise ValueError("source_signal shape must match (num_snapshots,).")
+
+    noise = _complex_circular_normal(rng, sigma_n2, size=(m_k, num_snapshots))
+    Y = alpha_k * np.outer(a_exact, s) + noise
+
+    effective_snr_linear = (abs(alpha_k) ** 2) * sigma_s2 / sigma_n2
+    effective_snr_db = float(10.0 * np.log10(max(effective_snr_linear, 1e-15)))
+
+    return {
+        "Y": Y,
+        "alpha": complex(alpha_k),
+        "sigma_s2": sigma_s2,
+        "sigma_n2": sigma_n2,
+        "effective_snr_db": effective_snr_db,
+        "steering_exact": a_exact,
+        "source_signal": s,
+    }
+
+
+def generate_snapshots_for_wave_model(
+    wave_model: str,
+    true_positions: np.ndarray,
+    true_rel_positions: np.ndarray,
+    uav_pos: np.ndarray,
+    true_u: np.ndarray,
+    range_m: float,
+    wavelength: float,
+    num_snapshots: int,
+    snr_db: float,
+    rng: np.random.Generator,
+    snr_mode: str = "fixed_snr",
+    signal_power: float = 1.0,
+    path_loss_ref_range_m: float = 250.0,
+    source_signal: np.ndarray | None = None,
+) -> dict:
+    """Dispatch snapshot generation between 'plane_wave' and 'exact_spherical' models."""
+    if wave_model == "plane_wave":
+        return generate_subarray_snapshots(
+            true_rel_positions=true_rel_positions,
+            true_u=true_u,
+            range_m=range_m,
+            wavelength=wavelength,
+            num_snapshots=num_snapshots,
+            snr_db=snr_db,
+            rng=rng,
+            snr_mode=snr_mode,
+            signal_power=signal_power,
+            path_loss_ref_range_m=path_loss_ref_range_m,
+            source_signal=source_signal,
+        )
+    if wave_model == "exact_spherical":
+        return generate_exact_spherical_snapshots(
+            true_positions=true_positions,
+            uav_pos=uav_pos,
+            wavelength=wavelength,
+            num_snapshots=num_snapshots,
+            snr_db=snr_db,
+            rng=rng,
+            snr_mode=snr_mode,
+            signal_power=signal_power,
+            path_loss_ref_range_m=path_loss_ref_range_m,
+            source_signal=source_signal,
+        )
+    raise ValueError(f"Unsupported wave_model: {wave_model!r}. Expected 'plane_wave' or 'exact_spherical'.")

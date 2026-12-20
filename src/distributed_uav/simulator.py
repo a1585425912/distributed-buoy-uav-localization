@@ -23,7 +23,7 @@ from .geometry import (
     unit_vector_from_theta_phi,
 )
 from .music import MusicGridCache, estimate_doa_2d_music
-from .signal_model import generate_subarray_snapshots
+from .signal_model import generate_snapshots_for_wave_model
 from .topology import NetworkTopology, build_network_topology
 
 
@@ -97,8 +97,13 @@ def run_trajectory_simulation(
     uav_model: UAVMotionModel | None = None,
     rng: np.random.Generator | None = None,
     record_consensus_history: bool = True,
+    wave_model: str = "plane_wave",
 ) -> TrajectoryResult:
     """Run all T frames of local 2D-MUSIC + distributed average-consensus localization."""
+    if wave_model not in ("plane_wave", "exact_spherical"):
+        raise ValueError(
+            f"Unsupported wave_model: {wave_model!r}. Expected 'plane_wave' or 'exact_spherical'."
+        )
     if field is None or topology is None or uav_model is None:
         default_field, default_topo, default_uav = build_stage1_system(config)
         field = default_field if field is None else field
@@ -132,12 +137,16 @@ def run_trajectory_simulation(
             theta_true[k] = th_k
             phi_true[k] = ph_k
 
+            true_pos = field.true_positions(k, t, dt)
             true_rel = field.true_rel_positions(k, t, dt)
             known_rel = field.known_rel_positions(k, t, dt)
             known_masters[k] = field.known_master_position(k, t, dt)
 
-            snap = generate_subarray_snapshots(
+            snap = generate_snapshots_for_wave_model(
+                wave_model=wave_model,
+                true_positions=true_pos,
                 true_rel_positions=true_rel,
+                uav_pos=uav_pos,
                 true_u=u_k,
                 range_m=r_k,
                 wavelength=field.wavelength,
@@ -230,6 +239,7 @@ def run_trajectory_simulation(
     ) if record_consensus_history else float("nan")
 
     summary = {
+        "wave_model": wave_model,
         "num_frames": config.num_frames,
         "dist_pos_rmse_m": float(np.sqrt(np.mean(all_pos_errs ** 2))),
         "dist_pos_mean_m": float(np.mean(all_pos_errs)),
@@ -258,6 +268,7 @@ def _eval_mc_operating_point(
     num_trials: int,
     grid_cache: MusicGridCache,
     rng: np.random.Generator,
+    wave_model: str = "plane_wave",
 ) -> dict:
     """Evaluate Monte Carlo RMSE metrics at a single (SNR, L) point."""
     k_count = field.num_subarrays
@@ -267,6 +278,7 @@ def _eval_mc_operating_point(
     true_phis = np.empty(k_count, dtype=float)
     true_us = np.empty((k_count, 3), dtype=float)
     ranges = np.empty(k_count, dtype=float)
+    true_pos_list = []
     true_rels = []
     known_rels = []
     known_masters = np.empty((k_count, 3), dtype=float)
@@ -277,6 +289,7 @@ def _eval_mc_operating_point(
         true_phis[k] = ph_k
         true_us[k] = u_k
         ranges[k] = r_k
+        true_pos_list.append(field.true_positions(k, 0, dt))
         true_rels.append(field.true_rel_positions(k, 0, dt))
         known_rels.append(field.known_rel_positions(k, 0, dt))
         known_masters[k] = field.known_master_position(k, 0, dt)
@@ -289,8 +302,11 @@ def _eval_mc_operating_point(
     for _ in range(num_trials):
         u_hats = np.empty((k_count, 3), dtype=float)
         for k in range(k_count):
-            snap = generate_subarray_snapshots(
+            snap = generate_snapshots_for_wave_model(
+                wave_model=wave_model,
+                true_positions=true_pos_list[k],
                 true_rel_positions=true_rels[k],
+                uav_pos=uav_pos,
                 true_u=true_us[k],
                 range_m=float(ranges[k]),
                 wavelength=field.wavelength,
@@ -353,9 +369,21 @@ def run_monte_carlo_sweep(
     num_trials: int = 20,
     uav_pos: np.ndarray | None = None,
     rng: np.random.Generator | None = None,
+    wave_model: str = "plane_wave",
+    field: BuoyFieldModel | None = None,
+    topology: NetworkTopology | None = None,
+    uav_model: UAVMotionModel | None = None,
 ) -> tuple[list[dict], list[dict]]:
     """Run Monte Carlo sweeps over SNR (fixed L) and snapshot count (fixed SNR)."""
-    field, topology, uav_model = build_stage1_system(config)
+    if wave_model not in ("plane_wave", "exact_spherical"):
+        raise ValueError(
+            f"Unsupported wave_model: {wave_model!r}. Expected 'plane_wave' or 'exact_spherical'."
+        )
+    if field is None or topology is None or uav_model is None:
+        default_field, default_topo, default_uav = build_stage1_system(config)
+        field = default_field if field is None else field
+        topology = default_topo if topology is None else topology
+        uav_model = default_uav if uav_model is None else uav_model
     if uav_pos is None:
         mid_frame = config.num_frames // 2
         uav_pos_arr = uav_model.position(mid_frame, config.frame_interval_s)
@@ -377,6 +405,7 @@ def run_monte_carlo_sweep(
             num_trials=num_trials,
             grid_cache=grid_cache,
             rng=rng,
+            wave_model=wave_model,
         )
         for snr in snr_db_list
     ]
@@ -391,6 +420,7 @@ def run_monte_carlo_sweep(
             num_trials=num_trials,
             grid_cache=grid_cache,
             rng=rng,
+            wave_model=wave_model,
         )
         for l_snap in snapshot_list
     ]

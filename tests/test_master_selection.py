@@ -68,6 +68,24 @@ class TestMasterSelection(unittest.TestCase):
         self.assertLess(by_s["virtual_centroid"]["pos_rmse_exact_m"], by_s["current_edge"]["pos_rmse_exact_m"])
         self.assertGreater(by_s["virtual_centroid"]["xl_gain_exact_db"], by_s["current_edge"]["xl_gain_exact_db"])
 
+    def test_4_composite_comm_improves_links_and_spherical_accuracy(self) -> None:
+        _, _, m_edge = re_elect_subarray_masters(
+            self.field,
+            strategy="current_edge",
+            comm_radius_m=self.config.comm_radius_m,
+            rng=np.random.default_rng(10),
+        )
+        _, topo_comp, m_comp = re_elect_subarray_masters(
+            self.field,
+            strategy="composite_comm",
+            comm_radius_m=self.config.comm_radius_m,
+            rng=np.random.default_rng(10),
+        )
+        self.assertLess(m_comp["mean_centroid_offset_m"], m_edge["mean_centroid_offset_m"])
+        self.assertLess(m_comp["mean_max_star_dist_m"], m_edge["mean_max_star_dist_m"])
+        self.assertLess(m_comp["total_star_energy_m2"], m_edge["total_star_energy_m2"])
+        self.assertLess(topo_comp.spectral_gap_rho, 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()

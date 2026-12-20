@@ -21,7 +21,11 @@ from .music import (
     estimate_doa_2d_music,
     evaluate_2d_music_spectrum,
 )
-from .signal_model import farfield_steering_vector, generate_subarray_snapshots
+from .signal_model import (
+    farfield_steering_vector,
+    generate_snapshots_for_wave_model,
+    generate_subarray_snapshots,
+)
 from .simulator import TrajectoryResult
 from .topology import NetworkTopology
 
@@ -148,6 +152,7 @@ def plot_2d_music_spectra(
     rng: np.random.Generator,
     config: SimulationConfig,
     save_path: str | Path,
+    wave_model: str = "plane_wave",
 ) -> None:
     """Plot 2D-MUSIC pseudospectrum (dB) over (phi, theta) for all K subarrays at one frame."""
     out = _ensure_parent(save_path)
@@ -169,8 +174,11 @@ def plot_2d_music_spectra(
     for k in range(k_count):
         ax = axes_flat[k]
         _, _, u_k, r_k = field.true_doa(k, fr.uav_pos_true, frame_idx, dt)
-        snap = generate_subarray_snapshots(
+        snap = generate_snapshots_for_wave_model(
+            wave_model=wave_model,
+            true_positions=field.true_positions(k, frame_idx, dt),
             true_rel_positions=field.true_rel_positions(k, frame_idx, dt),
+            uav_pos=fr.uav_pos_true,
             true_u=u_k,
             range_m=r_k,
             wavelength=field.wavelength,
@@ -229,8 +237,9 @@ def plot_2d_music_spectra(
         cbar = fig.colorbar(im, ax=axes_flat.tolist(), shrink=0.9, pad=0.02)
         cbar.set_label("Normalized 2D-MUSIC Pseudospectrum (dB)")
 
+    wave_tag = " [Exact Spherical]" if wave_model == "exact_spherical" else ""
     fig.suptitle(
-        f"Local 2D-MUSIC Pseudospectra at Frame {frame_idx} (t={fr.time_s:.1f} s, SNR={config.snr_db:.0f} dB, L={config.num_snapshots})",
+        f"Local 2D-MUSIC Pseudospectra{wave_tag} at Frame {frame_idx} (t={fr.time_s:.1f} s, SNR={config.snr_db:.0f} dB, L={config.num_snapshots})",
         fontsize=12,
     )
     fig.savefig(out, bbox_inches="tight")
@@ -594,6 +603,7 @@ def plot_consensus_localization_error(
     frame_idx: int,
     mc_trials: int,
     save_path: str | Path,
+    wave_model: str = "plane_wave",
 ) -> None:
     """Plot per-iteration consensus localization error and post-consensus accuracy."""
     out = _ensure_parent(save_path)
@@ -631,6 +641,7 @@ def plot_consensus_localization_error(
     sq_errs_tau = np.zeros((mc_trials, tc, k_count), dtype=float)
     cen_sq_errs = np.zeros(mc_trials, dtype=float)
 
+    true_pos_list = [field.true_positions(k, frame_idx, dt) for k in range(k_count)]
     true_rels = [field.true_rel_positions(k, frame_idx, dt) for k in range(k_count)]
     known_rels = [field.known_rel_positions(k, frame_idx, dt) for k in range(k_count)]
     known_masters = np.vstack([field.known_master_position(k, frame_idx, dt) for k in range(k_count)])
@@ -640,8 +651,11 @@ def plot_consensus_localization_error(
         u_hats = np.empty((k_count, 3), dtype=float)
         for k in range(k_count):
             _, _, u_k, r_k = doas_true[k]
-            snap = generate_subarray_snapshots(
+            snap = generate_snapshots_for_wave_model(
+                wave_model=wave_model,
+                true_positions=true_pos_list[k],
                 true_rel_positions=true_rels[k],
+                uav_pos=uav_pos,
                 true_u=u_k,
                 range_m=r_k,
                 wavelength=field.wavelength,
@@ -721,8 +735,11 @@ def plot_consensus_localization_error(
             u_hats = np.empty((k_count, 3), dtype=float)
             for k in range(k_count):
                 _, _, u_k, r_k = doas_true[k]
-                snap = generate_subarray_snapshots(
+                snap = generate_snapshots_for_wave_model(
+                    wave_model=wave_model,
+                    true_positions=true_pos_list[k],
                     true_rel_positions=true_rels[k],
+                    uav_pos=uav_pos,
                     true_u=u_k,
                     range_m=r_k,
                     wavelength=field.wavelength,

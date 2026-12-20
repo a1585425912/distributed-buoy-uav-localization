@@ -31,6 +31,7 @@ PHYSICAL_STRATEGIES = (
     "minimax_radius",
     "max_inter_baseline",
     "min_inter_comm",
+    "composite_comm",
 )
 
 ALL_STRATEGIES = PHYSICAL_STRATEGIES + ("virtual_centroid",)
@@ -66,6 +67,22 @@ def select_master_index(
     if strategy == "min_inter_comm":
         dists_glob = np.linalg.norm(pos - np.asarray(global_center, dtype=float)[None, :], axis=1)
         return int(np.argmin(dists_glob))
+    if strategy == "composite_comm":
+        diff = pos[:, None, :] - pos[None, :, :]
+        pair_dists = np.linalg.norm(diff, axis=-1)
+        intra_energy = np.sum(pair_dists ** 2, axis=1)
+        intra_max = np.max(pair_dists, axis=1)
+        inter_dist = np.linalg.norm(pos - np.asarray(global_center, dtype=float)[None, :], axis=1)
+
+        def _minmax_norm(vec: np.ndarray) -> np.ndarray:
+            lo = float(np.min(vec))
+            hi = float(np.max(vec))
+            if hi - lo <= 1e-12:
+                return np.zeros_like(vec, dtype=float)
+            return (vec - lo) / (hi - lo)
+
+        score = 0.50 * _minmax_norm(intra_energy) + 0.35 * _minmax_norm(intra_max) + 0.15 * _minmax_norm(inter_dist)
+        return int(np.argmin(score))
     raise ValueError(f"Unknown physical master selection strategy: {strategy}")
 
 

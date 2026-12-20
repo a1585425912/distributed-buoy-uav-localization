@@ -22,7 +22,11 @@ from .geometry import (
     unit_vector_from_theta_phi,
 )
 from .music import MusicGridCache, estimate_doa_2d_music
-from .signal_model import farfield_steering_vector, generate_subarray_snapshots
+from .signal_model import (
+    farfield_steering_vector,
+    generate_exact_spherical_snapshots,
+    generate_subarray_snapshots,
+)
 from .simulator import TrajectoryResult, build_stage1_system, run_trajectory_simulation
 from .topology import NetworkTopology, build_network_topology
 
@@ -106,54 +110,6 @@ def build_custom_system(
         velocity=base_config.uav_velocity_mps,
     )
     return field, topology, uav_model
-
-
-def generate_exact_spherical_snapshots(
-    true_positions: np.ndarray,
-    uav_pos: np.ndarray,
-    wavelength: float,
-    num_snapshots: int,
-    snr_db: float,
-    rng: np.random.Generator,
-    snr_mode: str = "fixed_snr",
-    signal_power: float = 1.0,
-    path_loss_ref_range_m: float = 250.0,
-) -> dict:
-    """Generate snapshots using exact spherical-wave ranges ||p_u - p_{k,m}||_2."""
-    m_k = true_positions.shape[0]
-    ranges_elem = np.linalg.norm(uav_pos[None, :] - true_positions, axis=1)
-    r_master = float(ranges_elem[0])
-    k0 = 2.0 * np.pi / float(wavelength)
-    # Exact spherical-wave relative phase (matches far-field +j k0 Delta p^T u as R -> inf)
-    a_exact = np.exp(-1j * k0 * (ranges_elem - r_master))
-
-    snr_linear = 10.0 ** (float(snr_db) / 10.0)
-    sigma_s2 = float(signal_power)
-    phase_k = float(rng.uniform(0.0, 2.0 * np.pi))
-    if snr_mode == "fixed_snr":
-        alpha_mag = 1.0
-    elif snr_mode == "path_loss":
-        alpha_mag = float(path_loss_ref_range_m) / max(r_master, 1e-3)
-    else:
-        raise ValueError(f"Unsupported snr_mode: {snr_mode}")
-
-    alpha_k = alpha_mag * np.exp(1j * phase_k)
-    sigma_n2 = sigma_s2 / snr_linear
-
-    std_s = np.sqrt(sigma_s2 / 2.0)
-    s = rng.normal(0.0, std_s, size=(num_snapshots,)) + 1j * rng.normal(0.0, std_s, size=(num_snapshots,))
-    std_n = np.sqrt(sigma_n2 / 2.0)
-    noise = rng.normal(0.0, std_n, size=(m_k, num_snapshots)) + 1j * rng.normal(
-        0.0, std_n, size=(m_k, num_snapshots)
-    )
-    Y = alpha_k * np.outer(a_exact, s) + noise
-    return {
-        "Y": Y,
-        "alpha": complex(alpha_k),
-        "sigma_s2": sigma_s2,
-        "sigma_n2": sigma_n2,
-        "steering_exact": a_exact,
-    }
 
 
 def compute_psl_and_hpbw(rel_angles_deg: np.ndarray, pattern_db: np.ndarray) -> tuple[float, float]:
